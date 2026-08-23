@@ -38,7 +38,7 @@ export function ListCardCombos({ data, isShopping = false }) {
                 flexDirection: 'column',
                 border: '1px solid',
                 borderColor: 'divider',
-                borderRadius: 2,
+                borderRadius: 2.2,
                 overflow: 'hidden',
               }}
             >
