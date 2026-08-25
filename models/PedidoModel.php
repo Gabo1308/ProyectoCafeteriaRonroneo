@@ -14,10 +14,21 @@ class PedidoModel
     }
 
 
-    public function getClientes()
+        public function getClientes()
     {
         try {
-            $vSql = "SELECT IdCliente, Nombre, Correo, Telefono, Direccion FROM clientes ORDER BY Nombre;";
+            $vSqlBackfill = "INSERT INTO clientes (Nombre, Telefono, Correo, Direccion, FechaRegistro, IdUsuario)
+                             SELECT CONCAT(u.Nombre, ' ', u.Apellido), '', u.Correo, '', CURDATE(), u.IdUsuario
+                             FROM usuarios u
+                             WHERE u.IdRol = 2
+                               AND NOT EXISTS (SELECT 1 FROM clientes c WHERE c.IdUsuario = u.IdUsuario);";
+            $this->enlace->executeSQL_DML($vSqlBackfill);
+
+            $vSql = "SELECT c.IdCliente, c.Nombre, c.Correo, c.Telefono, c.Direccion
+                     FROM usuarios u
+                     INNER JOIN clientes c ON c.IdUsuario = u.IdUsuario
+                     WHERE u.IdRol = 2
+                     ORDER BY c.Nombre;";
             return $this->enlace->ExecuteSQL($vSql);
         } catch (Exception $e) {
             handleException($e);

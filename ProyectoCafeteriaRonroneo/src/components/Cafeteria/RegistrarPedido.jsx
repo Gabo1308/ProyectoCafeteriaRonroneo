@@ -27,8 +27,7 @@ import PedidoService from '../../services/PedidoServices';
 const Impuesto = 0.13;
 const CostoEnvio = 1500;
 const redondearCinco = (monto) => Math.round(monto / 5) * 5;
-const formatoMonto = (monto) => Number(monto).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
+const formatoMonto = (monto) => Math.round(monto).toLocaleString('en-US');
 const formatoFechaHoy = () => new Date().toLocaleDateString('es-CR');
 
 function FilaDetalle({ item, onCantidadCommit, onEliminar, onObservaciones }) {
